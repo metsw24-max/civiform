@@ -17,7 +17,9 @@
 >
   <!--/* Question title */-->
   <legend th:id="${questionId} + '-title'" class="usa-legend display-flex">
-    <div th:replace="~{this :: titleContent(${question})}"></div>
+    <th:block
+      th:replace="~{questiontypes/QuestionBaseFragment :: inlineHtml(${question.getFormattedQuestionText(ariaLabelForNewTabs)})}"
+    ></th:block>
   </legend>
 
   <!--/* Question help text */-->
@@ -35,7 +37,9 @@
 >
   <!--/* Question title */-->
   <label class="usa-label display-flex" th:for="${inputId}">
-    <div th:replace="~{this :: titleContent(${question})}"></div>
+    <th:block
+      th:replace="~{questiontypes/QuestionBaseFragment :: inlineHtml(${question.getFormattedQuestionText(ariaLabelForNewTabs)})}"
+    ></th:block>
   </label>
 
   <!--/* Question help text */-->
@@ -45,6 +49,11 @@
     class="cf-applicant-question-help-text"
   ></div>
 </div>
+
+<th:block
+  th:fragment="inlineHtml(html)"
+  th:utext="${#strings.replace(#strings.replace(#strings.replace(#strings.replace(html, '</p>\n<p>', '<br/>'), '</p><p>', '<br/>'), '<p>', ''), '</p>', '')}"
+></th:block>
 
 <th:block
   th:fragment="titleContent(question)"

@@ -49,8 +49,11 @@
       <label
         class="usa-checkbox__label maxw-mobile-lg cf-radio-option cf-multi-option-value"
         th:for="${inputId}"
-        th:utext="${option.formattedOptionText(ariaLabelForNewTabs)}"
-      ></label>
+      >
+        <th:block
+          th:replace="~{questiontypes/QuestionBaseFragment :: inlineHtml(${option.formattedOptionText(ariaLabelForNewTabs)})}"
+        ></th:block>
+      </label>
     </div>
   </fieldset>
 </div>
